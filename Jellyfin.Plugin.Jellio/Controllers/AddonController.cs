@@ -196,9 +196,30 @@ public class AddonController : ControllerBase
                     };
                 }
 
+                StreamDto BuildOriginalFileEntry()
+                {
+                    var streamUrl = $"{baseUrl}/Videos/{dto.Id}/stream{QueryString.Create(OriginalFileStreamQuery.For(source.Id, authToken))}";
+                    LogBuffer.AddLog($"[Stream] Generated original file stream for {dto.Name} ({dto.Id}): {source.Name}", LogLevel.Info);
+                    return new StreamDto
+                    {
+                        Url = streamUrl,
+                        Name = "Jellio++",
+                        Description = isMultiMediaSource ? $"Original file · {source.Name}" : "Original file · all audio and subtitle tracks",
+                        BehaviorHints = new BehaviorHintsDto
+                        {
+                            Filename = string.IsNullOrEmpty(source.Path) ? null : Path.GetFileName(source.Path),
+                            VideoSize = source.Size,
+                            VideoHash = OpenSubtitlesHash.ComputeFromPath(source.Path),
+                            NotWebReady = true,
+                        },
+                    };
+                }
+
                 var entries = EntryStreams.ForSource(source);
-                LogBuffer.AddLog($"[Stream] Source \"{source.Name}\": {entries.Count} stream entry(ies)", LogLevel.Info);
-                return entries.Select(BuildEntry);
+                var originalFile = Plugin.Instance?.Configuration.OriginalFileStreamEnabled == true;
+                LogBuffer.AddLog($"[Stream] Source \"{source.Name}\": {entries.Count} stream entry(ies){(originalFile ? " + original file" : string.Empty)}", LogLevel.Info);
+                var hlsEntries = entries.Select(BuildEntry);
+                return originalFile ? hlsEntries.Prepend(BuildOriginalFileEntry()) : hlsEntries;
             });
         }).ToList();
 

@@ -23,6 +23,7 @@ Stream your Jellyfin library directly in Stremio with seamless integration.
 - **Cross-Platform** - Works on all Stremio-supported devices (Windows, macOS, Linux, Android, iOS)
 - **Jellyseerr Integration** - Optional integration with Jellyseerr for content requests
 - **Multiple Formats** - Supports various video codecs and quality options.
+- **Original File Stream** - Optional stream with the untouched file, so the player can switch audio and subtitle tracks
 
 ## How it Works
 
@@ -31,6 +32,9 @@ Stream your Jellyfin library directly in Stremio with seamless integration.
 Jellio++ allows you to instantly stream media from your Jellyfin server through Stremio. Simply search for the media in Stremio, and if it is on your Jellyfin server, it will appear!
 
 ![Jellio++ Streaming in Stremio](assets/jellio-stream.PNG)
+
+### Original File Stream (optional)
+Turn on "Original file stream" in the plugin settings to add an extra "Original file" stream for every item. It plays the file as it is, with every audio and subtitle track, so you can switch tracks in Stremio's player (for example a dual-audio file). It is off by default because some devices cannot play every file directly; the regular streams stay available as a fallback.
 
 ### Jellyseerr Integration
 

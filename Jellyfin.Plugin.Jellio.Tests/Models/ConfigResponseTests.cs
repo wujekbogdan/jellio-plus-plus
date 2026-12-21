@@ -18,6 +18,7 @@ public class ConfigResponseTests
             JellyseerrUrl = "https://jellyseerr.example",
             JellyseerrApiKey = "key",
             PublicBaseUrl = "https://jellyfin.example",
+            OriginalFileStreamEnabled = true,
             SelectedLibraries = [libraryId],
             CatalogSortOrders = { new LibraryCatalogSortOrder { LibraryId = libraryId, SortOrder = CatalogSortOrder.RecentlyAdded } },
         };
@@ -25,7 +26,7 @@ public class ConfigResponseTests
         var responseJson = JsonSerializer.Serialize(ConfigResponse.From(config), JsonDefaults.PascalCaseOptions);
 
         Assert.Equal(
-            """{"jellyseerrEnabled":true,"jellyseerrUrl":"https://jellyseerr.example","jellyseerrApiKey":"key","publicBaseUrl":"https://jellyfin.example","selectedLibraries":["0c4e0d4a7e1f4b5c9f3a2d6b8e1a5c7f"],"catalogSortOrders":[{"libraryId":"0c4e0d4a7e1f4b5c9f3a2d6b8e1a5c7f","sortOrder":"RecentlyAdded"}]}""",
+            """{"jellyseerrEnabled":true,"jellyseerrUrl":"https://jellyseerr.example","jellyseerrApiKey":"key","publicBaseUrl":"https://jellyfin.example","originalFileStreamEnabled":true,"selectedLibraries":["0c4e0d4a7e1f4b5c9f3a2d6b8e1a5c7f"],"catalogSortOrders":[{"libraryId":"0c4e0d4a7e1f4b5c9f3a2d6b8e1a5c7f","sortOrder":"RecentlyAdded"}]}""",
             responseJson);
     }
 }

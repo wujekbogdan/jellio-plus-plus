@@ -7,6 +7,7 @@ export const toServerConfig = (values: ConfigFormType) => ({
   jellyseerrUrl: stripTrailingSlash(values.jellyseerrUrl ?? ''),
   jellyseerrApiKey: values.jellyseerrApiKey ?? '',
   publicBaseUrl: stripTrailingSlash(values.publicBaseUrl ?? ''),
+  originalFileStreamEnabled: values.originalFileStreamEnabled ?? false,
   selectedLibraries: values.libraries.map((library) =>
     library.key.replace(/-/g, ''),
   ),

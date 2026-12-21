@@ -26,6 +26,16 @@ describe('toServerConfig', () => {
     });
   });
 
+  it('should keep the original file stream off unless it is turned on', () => {
+    const base = { serverName: 'srv', libraries: [] };
+
+    expect(toServerConfig(base).originalFileStreamEnabled).toBe(false);
+    expect(
+      toServerConfig({ ...base, originalFileStreamEnabled: true })
+        .originalFileStreamEnabled,
+    ).toBe(true);
+  });
+
   it('should send the sort order chosen for every library, also for disabled ones', () => {
     const serverConfig = toServerConfig({
       serverName: 'srv',

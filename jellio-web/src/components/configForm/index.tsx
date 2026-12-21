@@ -8,6 +8,7 @@ import {
   ServerNameField,
   JellyseerrFieldset,
   PublicBaseUrlField,
+  OriginalFileStreamField,
 } from '@/components/configForm/fields';
 import { formSchema } from '@/components/configForm/formSchema.tsx';
 import { InstallUrlsContainer } from '@/components/configForm/installUrls/InstallUrlsContainer';
@@ -37,6 +38,7 @@ const ConfigForm: FC<Props> = ({ serverInfo }) => {
       jellyseerrUrl: '',
       jellyseerrApiKey: '',
       publicBaseUrl: '',
+      originalFileStreamEnabled: false,
     },
   });
 
@@ -78,6 +80,7 @@ const ConfigForm: FC<Props> = ({ serverInfo }) => {
           libraries={serverInfo.libraries}
         />
         <PublicBaseUrlField form={form} />
+        <OriginalFileStreamField form={form} />
         <JellyseerrFieldset form={form} />
         <InstallUrlsContainer form={form} serverInfo={serverInfo} />
         <div className="p-3">
