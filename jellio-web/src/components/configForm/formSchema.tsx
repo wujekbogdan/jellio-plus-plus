@@ -15,6 +15,7 @@ export const formSchema = z.object({
   jellyseerrUrl: z.string().url().or(z.literal('')).default(''),
   jellyseerrApiKey: z.string().default(''),
   publicBaseUrl: z.string().url().or(z.literal('')).default(''),
+  originalFileStreamEnabled: z.boolean().default(false),
 });
 
 export type ConfigFormType = z.input<typeof formSchema>;

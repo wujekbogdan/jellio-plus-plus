@@ -59,6 +59,7 @@ export const saveConfigDataSchema = z.object({
   jellyseerrUrl: z.string().optional(),
   jellyseerrApiKey: z.string().optional(),
   publicBaseUrl: z.string().optional(),
+  originalFileStreamEnabled: z.boolean().optional(),
   selectedLibraries: z.array(z.string()).optional(),
   catalogSortOrders: z
     .array(

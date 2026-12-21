@@ -25,6 +25,13 @@ public class SaveConfigRequestTests
     }
 
     [Fact]
+    public void OriginalFileStream_IsOffUnlessTheRequestTurnsItOn()
+    {
+        Assert.False(Read("""{"jellyseerrEnabled":false}""").ToConfiguration().OriginalFileStreamEnabled);
+        Assert.True(Read("""{"originalFileStreamEnabled":true}""").ToConfiguration().OriginalFileStreamEnabled);
+    }
+
+    [Fact]
     public void RequestWithoutLibraries_StoresNone()
     {
         Assert.Empty(Read("""{"jellyseerrEnabled":false}""").ToConfiguration().SelectedLibraries);
